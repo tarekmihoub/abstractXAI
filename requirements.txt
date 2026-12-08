@@ -6,3 +6,4 @@ Pillow>=10.0
 PyYAML>=6.0
 streamlit>=1.37
 requests>=2.32
+opencv-python-headless
