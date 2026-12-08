@@ -22,7 +22,7 @@ paths:
   prolog_expanded_rules: prolg_code/traffic_light_with_explanations.pl
   prolog_predicates: prolg_code/AddExplanationsPredicates.pl
   prolog_runtime_facts: prolg_code/runtime_facts.pl
-  swipl_executable: "C:/Program Files (x86)/swipl/bin/swipl.exe"
+  swipl_executable: swipl
 
 # Per-folder YOLO-World prompts.
 # - main_traffic_light/ is handled by the dedicated COCO traffic_light
