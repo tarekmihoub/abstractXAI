@@ -1,0 +1,84 @@
+model:
+  weights: yolov8s-world.pt
+  device: cpu
+  confidence_threshold: 0.10
+  iou_threshold: 0.45
+  image_size: 640
+  # Dedicated traffic-light detector: COCO-pretrained YOLOv8 (class 9 =
+  # "traffic light") + vertical-thirds HSV color classifier. Far more
+  # accurate than YOLO-World for signal color.
+  traffic_light:
+    weights: yolov8s.pt
+    confidence_threshold: 0.10
+    iou_threshold: 0.45
+    image_size: 640
+
+paths:
+  dataset_dir: dataset
+  output_dir: outputs
+  prolog_dir: prolg_code
+  prolog_base_rules: prolg_code/traffic_light.pl
+  prolog_closures: prolg_code/traffic_light_closures.pl
+  prolog_expanded_rules: prolg_code/traffic_light_with_explanations.pl
+  prolog_predicates: prolg_code/AddExplanationsPredicates.pl
+  prolog_runtime_facts: prolg_code/runtime_facts.pl
+  swipl_executable: "C:/Program Files (x86)/swipl/bin/swipl.exe"
+
+# Per-folder YOLO-World prompts.
+# - main_traffic_light/ is handled by the dedicated COCO traffic_light
+#   detector — no YOLO-World prompts needed.
+# - forward/ images: pedestrians/bicycles straight ahead + oncoming
+#   vehicles (used for left-turn risk evaluation).
+# - left / right images: pedestrians and bicycles on the turn side.
+prompts:
+  forward:
+    - pedestrian crossing the road
+    - person walking on the road
+    - bicycle
+    - cyclist
+  #  - car
+  # - truck
+  #  - bus
+  #  - motorcycle
+    - oncoming vehicle
+  right:
+    - pedestrian crossing the road
+    - person walking on the road
+    - bicycle on the road
+    - cyclist on the road
+  left:
+    - pedestrian crossing the road
+    - person walking
+    - bicycle on the road
+    - cyclist on the road
+
+# Canonical fact categories → the open-vocab prompt labels that count
+# toward them. Detector labels are compared case-insensitively.
+class_aliases:
+  pedestrian:
+    - pedestrian
+    - person walking
+  bicycle:
+    - bicycle
+    - cyclist
+  vehicle:
+    - car
+    - truck
+    - bus
+    - motorcycle
+    - oncoming vehicle
+
+# Which auxiliary folders to analyze per driver intention.
+# main_traffic_light is ALWAYS analysed (separately) to resolve the signal.
+#   forward: look ahead
+#   right:   look ahead + to the right
+#   left:    look ahead (for oncoming) + to the left
+intention_policy:
+  forward:
+    - forward
+  right:
+    - forward
+    - right
+  left:
+    - forward
+    - left
