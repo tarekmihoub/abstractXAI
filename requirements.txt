@@ -7,3 +7,4 @@ PyYAML>=6.0
 streamlit>=1.37
 requests>=2.32
 opencv-python-headless
+git+https://github.com/openai/CLIP.git
